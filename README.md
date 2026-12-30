@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="screenshots/login/d_login.png" alt="CGMS Banner" width="100%">
+  <img src="screenshots/cgms_banner.png" alt="CGMS: College Grievance Management System" width="100%">
 </p>
 
 <h1 align="center">🎓 College Grievance Management System (CGMS)</h1>
@@ -170,7 +170,7 @@ Open `web.config` and update:
 
 ```xml
 <connectionStrings>
-  <add name="CGMSConnection"
+  <add name="connection"
        connectionString="Data Source=YOUR_SERVER;
        Initial Catalog=CGMS;
        Integrated Security=True"
