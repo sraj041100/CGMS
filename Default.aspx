@@ -55,6 +55,29 @@
 
     </script>
 
+    <!-- Demo login box -->
+    <style>
+        .demo-box { background: #f6f8fb; border: 1px solid #e1e6ee; border-radius: 12px; padding: 18px; width: 100%; max-width: 454px; margin-bottom: 30px; }
+        .demo-box h3 { font-size: 18px; font-weight: 700; color: #14133b; margin: 0 0 4px; }
+        .demo-box p { font-size: 13px; line-height: 1.45; color: #555; margin: 0 0 12px; }
+        .demo-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .demo-user { display: block; width: 100%; min-width: 0; text-align: left; background: #fff; border: 1px solid #dfe4ec; border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.5; color: #444; cursor: pointer; overflow-wrap: anywhere; }
+        .demo-user strong { display: block; font-size: 14px; color: #14133b; }
+        .demo-user:hover, .demo-user:focus-visible { border-color: #dc3545; outline: none; }
+        .demo-user.active { border-color: #dc3545; background: #fff5f6; }
+
+        @media (max-width: 1199px) {
+            .fxt-template-layout33 .fxt-form-content .fxt-main-form { flex-direction: column; justify-content: center; padding-top: 30px !important; padding-bottom: 30px !important; }
+        }
+
+        @media (min-width: 1200px) {
+            .fxt-template-layout33 .fxt-heading-content { width: 42%; }
+            .fxt-template-layout33 .fxt-form-content { width: 58%; }
+            .fxt-template-layout33 .fxt-form-content .fxt-main-form { padding: 40px; gap: 32px; justify-content: center; }
+            .demo-box { order: 2; flex: 0 0 250px; margin-bottom: 0; }
+            .demo-list { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -85,6 +108,43 @@
                 </div>
                 <div class="fxt-form-content">
                     <div class="fxt-main-form py-3 py-md-0">
+                        <!-- Demo login box -->
+                        <div class="demo-box">
+                            <h3>Demo Logins</h3>
+                            <p>Click a role to fill the login form, then enter the captcha.</p>
+                            <div class="demo-list">
+                                <button type="button" class="demo-user" data-user="demo_student" data-pass="Demo@123">
+                                    <strong>Student</strong>
+                                    ID: demo_student<br />
+                                    Pass: Demo@123
+                                </button>
+                                <button type="button" class="demo-user" data-user="demo_gro" data-pass="Demo@123">
+                                    <strong>GRO (Grievance Officer)</strong>
+                                    ID: demo_gro<br />
+                                    Pass: Demo@123
+                                </button>
+                                <button type="button" class="demo-user" data-user="demo_hod" data-pass="Demo@123">
+                                    <strong>HOD</strong>
+                                    ID: demo_hod<br />
+                                    Pass: Demo@123
+                                </button>
+                                <button type="button" class="demo-user" data-user="demo_vp" data-pass="Demo@123">
+                                    <strong>Vice Principal</strong>
+                                    ID: demo_vp<br />
+                                    Pass: Demo@123
+                                </button>
+                                <button type="button" class="demo-user" data-user="demo_principal" data-pass="Demo@123">
+                                    <strong>Principal</strong>
+                                    ID: demo_principal<br />
+                                    Pass: Demo@123
+                                </button>
+                                <button type="button" class="demo-user" data-user="demo_icc" data-pass="Demo@123">
+                                    <strong>ICC</strong>
+                                    ID: demo_icc<br />
+                                    Pass: Demo@123
+                                </button>
+                            </div>
+                        </div>
                         <div class="fxt-inner-wrap fxt-opacity fxt-transition-delay-13">
                             <h2 class="fxt-page-title">Log In</h2>
                             <p class="fxt-description">Log In to Register your Grievances !</p>
@@ -129,5 +189,17 @@
     <script src="design/js/main.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" integrity="sha512-GWzVrcGlo0TxTRvz9ttioyYJ+Wwk9Ck0G81D+eO63BaqHaJ3YZX9wuqjwgfcV/MrB2PhaVX9DkYVhbFpStnqpQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Demo login box -->
+    <script>
+        document.querySelectorAll(".demo-user").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                document.getElementById("<%=txtusername.ClientID %>").value = btn.dataset.user;
+                document.getElementById("<%=txtpassword.ClientID %>").value = btn.dataset.pass;
+                document.querySelectorAll(".demo-user").forEach(function (b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                document.getElementById("<%=txtcaptcha.ClientID %>").focus();
+            });
+        });
+    </script>
 </body>
 </html>
